@@ -1,0 +1,201 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "downloadAttachments": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "96d52896-d323-4de8-b291-ce5ee0b2715b",
+      "name": "Email Trigger (IMAP)",
+      "credentials": {
+        "imap": {
+          "id": "R6oby8ug3tkZNrxu",
+          "name": "IMAP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "attachment_0",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "5618b35c-bc7a-403d-aa13-4378a16f2fe8",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "uncategorized",
+          "mode": "list",
+          "cachedResultName": "UNCATEGORIZED"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an HR Assistant. Read the following resume and extract the key details. \nYou MUST format your response EXACTLY like this:\n\n👤 Name: [Candidate Name]\n⏳ Experience: [Total Years]\n🛠️ Top 3 Skills: [Skill 1], [Skill 2], [Skill 3], [Skill 4], [Skill 5]\n\nDo not write any introductory or concluding sentences. Do not add any notes. Just return the requested format.\n\nResume Text:\n{{ $json.text }}\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "197b1aad-f34a-4f1c-b2c8-b07ce5c96ab5",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mMIy8Ny0HD3Wi4L5",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "1072535669",
+        "text": "={{ $json.output[0].content[0].text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        976,
+        0
+      ],
+      "id": "495c6aa3-9b43-4849-9f05-dde34574a7a4",
+      "name": "Send a text message",
+      "webhookId": "6d598528-4c3e-4363-aaab-37e113a713c6",
+      "credentials": {
+        "telegramApi": {
+          "id": "qYiYoX8B7Ms3mzIQ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8b6b7d76-fc11-42b3-8272-e7c1cabe1a62",
+              "leftValue": "={{ $binary.attachment_0.fileName }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "d8b4e0e0-4489-4cad-b098-79f70dc52587",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fe2f489c-e7b2-4721-8064-178a1dc9f9ae",
+      "name": "Filter"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Email Trigger (IMAP)": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2dfeb6fe-9e96-47a1-bcd5-09588ba32388",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "18e64434879a62d0f53f7a4152df95e0c6f3205bd6e3a9ebd171c3b4964e4afb"
+  },
+  "nodeGroups": [],
+  "id": "PncBEUJh6YxXo9xW",
+  "tags": []
+}
