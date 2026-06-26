@@ -1,10 +1,6 @@
 # 📧 Automated AI Resume Screener
 *(Role: Automation Engineer & AI Integrator)*
 
-## 📸 System Interface
-`[ ➔ INSERT SCREENSHOT HERE ]`  
-*(Tip: Take a screenshot of the completed n8n workflow canvas showing the nodes connected, alongside a screenshot of the clean Telegram message summary!)*
-
 ---
 
 ## 💡 The Problem
@@ -38,6 +34,3 @@ Applied targeted prompt engineering techniques to suppress the LLM's natural con
 Engineered the Node.js runtime environment to bypass restrictive corporate firewalls and SSL/TLS certificate interceptions. Utilized `cross-env` and custom environment variables (`NODE_TLS_REJECT_UNAUTHORIZED=0`) to ensure seamless, uninterrupted background communication between the local n8n server, external IMAP servers, and the Telegram API.
 
 ---
-
-## 🔗 Links
-* **[GitHub Repository / Demo Video]** -> `[Insert Link Here]`
