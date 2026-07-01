@@ -4,7 +4,6 @@ An automated n8n workflow designed to monitor an email inbox for job application
 
 ## 📂 Repository Structure
 *   `resume-screener.json` - The exported n8n workflow file.
-*   `portfolio.md` - High-level architectural overview and problem statement for portfolio showcasing.
 
 ## 🛠️ Setup Instructions
 
