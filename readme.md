@@ -1,36 +1,36 @@
 # 📧 Automated AI Resume Screener
-*(Role: Automation Engineer & AI Integrator)*
 
----
+An automated n8n workflow designed to monitor an email inbox for job applications, extract text from attached PDF resumes, and use a local Llama 3 model to parse and summarize the candidate's core skills directly to a Telegram bot.
 
-## 💡 The Problem
-Hiring managers and HR professionals spend countless hours manually opening, reading, and parsing candidate resumes from crowded email inboxes. Reviewing hundreds of multi-page PDFs to identify specific skillsets and experience levels is tedious, error-prone, and slow. Furthermore, utilizing public cloud LLMs (like standard ChatGPT) to summarize these resumes risks exposing sensitive, personally identifiable candidate information to external servers.
+## 📂 Repository Structure
+*   `resume-screener.json` - The exported n8n workflow file.
+*   `portfolio.md` - High-level architectural overview and problem statement for portfolio showcasing.
 
-## 🎯 The Solution
-I engineered a fully autonomous, secure AI workflow using n8n that acts as an intelligent HR assistant. The system automatically monitors an email inbox, intercepts incoming job applications, extracts text from attached PDFs, and leverages a locally-hosted LLaMA 3 model to parse the candidate's core skills and experience. The structured summary is instantly pushed as a real-time alert to a Telegram bot. The entire pipeline runs 100% locally on-premise, ensuring absolute data privacy and zero cloud-leakage.
+## 🛠️ Setup Instructions
 
----
+### 1. Prerequisites
+- n8n installed locally
+- A running instance of LM Studio with Llama 3 8B Instruct model (running on port `1234`)
+- An Email account with IMAP access enabled (e.g., Gmail App Passwords)
+- A Telegram Bot Token (from BotFather)
 
-## 🛠️ The Tech Stack
-* **Automation Platform:** n8n (Node.js)
-* **AI / ML:** LLaMA 3 8B Instruct, LM Studio (Local Offline Inference)
-* **Integrations:** IMAP (Email Polling), n8n PDF Extraction, Telegram Bot API
-* **Environment:** Windows, Cross-Env, Custom TLS configurations
+### 2. Importing the Workflow
+1. Open your n8n workspace.
+2. Create a new workflow.
+3. Click the menu in the top right and select **Import from File**.
+4. Select the `resume-screener.json` file from this repository.
 
----
+### 3. Configuring Credentials
+Once imported, you will need to update the credentials on the nodes:
+1. **Email Read (IMAP):** Create a new IMAP credential. Enter your email provider's IMAP host, port (usually 993), your email address, and your App Password.
+2. **OpenAI Chat Model (LM Studio):** Double-click the OpenAI model node. Ensure the Base URL is set to `http://localhost:1234/v1` and use a placeholder for the API key.
+3. **Telegram Sender:** Create a new credential and paste your Telegram Bot Token. Set your personal Chat ID so the bot alerts you directly.
 
-## 🏗️ Engineering & Architecture Highlights
+### 4. Troubleshooting Network Issues
+If you encounter SSL/TLS errors when n8n tries to connect to your IMAP server or Telegram due to corporate firewalls, start n8n with the following environment variable:
+```bash
+npx cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 npx n8n
+```
 
-### 1. Event-Driven Automation Pipeline
-Designed a highly modular n8n workflow triggered asynchronously by IMAP polling. The pipeline is robustly constructed with intermediate filter nodes to isolate valid PDF attachments from standard email text, preventing crashes and ensuring clean data ingestion.
-
-### 2. Local AI Inference & Zero-Data-Leakage
-Integrated the automation framework with a local LM Studio instance hosting an 8-Billion parameter LLaMA 3 model. By proxying the standard OpenAI connection node to a `localhost` endpoint, the system performs complex natural language processing entirely offline. This guarantees that highly sensitive candidate data never leaves the host machine.
-
-### 3. Strict Prompt Engineering for Data Extraction
-Applied targeted prompt engineering techniques to suppress the LLM's natural conversational tendencies. The model is strictly instructed to act as a structured data extractor, consistently formatting highly unstructured PDF text into a clean, scannable summary format (Candidate Name, Years of Experience, Top 3 Skills) optimized for mobile reading.
-
-### 4. Network Resiliency & Corporate Proxy Bypassing
-Engineered the Node.js runtime environment to bypass restrictive corporate firewalls and SSL/TLS certificate interceptions. Utilized `cross-env` and custom environment variables (`NODE_TLS_REJECT_UNAUTHORIZED=0`) to ensure seamless, uninterrupted background communication between the local n8n server, external IMAP servers, and the Telegram API.
-
----
+### 5. Activation
+Toggle the workflow to **Active** in the top right corner. Any new email with a PDF attachment will now be automatically processed!
