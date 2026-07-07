@@ -12,11 +12,11 @@
         0,
         0
       ],
-      "id": "96d52896-d323-4de8-b291-ce5ee0b2715b",
+      "id": "a30ae6b4-4f4c-4b62-b224-43ec67489252",
       "name": "Email Trigger (IMAP)",
       "credentials": {
         "imap": {
-          "id": "R6oby8ug3tkZNrxu",
+          "id": "4tcjWvwt0JLZ5ACS",
           "name": "IMAP account"
         }
       }
@@ -33,41 +33,8 @@
         416,
         0
       ],
-      "id": "5618b35c-bc7a-403d-aa13-4378a16f2fe8",
+      "id": "21d2db11-a90d-44fb-be9b-f763550d9a52",
       "name": "Extract from File"
-    },
-    {
-      "parameters": {
-        "modelId": {
-          "__rl": true,
-          "value": "uncategorized",
-          "mode": "list",
-          "cachedResultName": "UNCATEGORIZED"
-        },
-        "responses": {
-          "values": [
-            {
-              "content": "=You are an HR Assistant. Read the following resume and extract the key details. \nYou MUST format your response EXACTLY like this:\n\n👤 Name: [Candidate Name]\n⏳ Experience: [Total Years]\n🛠️ Top 3 Skills: [Skill 1], [Skill 2], [Skill 3], [Skill 4], [Skill 5]\n\nDo not write any introductory or concluding sentences. Do not add any notes. Just return the requested format.\n\nResume Text:\n{{ $json.text }}\n"
-            }
-          ]
-        },
-        "builtInTools": {},
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.openAi",
-      "typeVersion": 2.3,
-      "position": [
-        624,
-        0
-      ],
-      "id": "197b1aad-f34a-4f1c-b2c8-b07ce5c96ab5",
-      "name": "Message a model",
-      "credentials": {
-        "openAiApi": {
-          "id": "mMIy8Ny0HD3Wi4L5",
-          "name": "OpenAI account"
-        }
-      }
     },
     {
       "parameters": {
@@ -81,12 +48,12 @@
         976,
         0
       ],
-      "id": "495c6aa3-9b43-4849-9f05-dde34574a7a4",
+      "id": "afc37995-ce14-48d6-a39b-ed567df4df8a",
       "name": "Send a text message",
       "webhookId": "6d598528-4c3e-4363-aaab-37e113a713c6",
       "credentials": {
         "telegramApi": {
-          "id": "qYiYoX8B7Ms3mzIQ",
+          "id": "GTonYayyG8uDqaq7",
           "name": "Telegram account"
         }
       }
@@ -133,8 +100,46 @@
         208,
         0
       ],
-      "id": "fe2f489c-e7b2-4721-8064-178a1dc9f9ae",
+      "id": "30607827-1718-4d64-8b6e-9bdbf8281602",
       "name": "Filter"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "meta-llama-3.1-8b-instruct",
+          "mode": "list",
+          "cachedResultName": "META-LLAMA-3.1-8B-INSTRUCT"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an expert HR Technical Recruiter. Your job is to screen resumes and evaluate candidates. I will provide you with the text of a candidate's resume. You must extract their Name, Email, Phone Number, Total Years of Experience, and a list of their Top 5 Technical Skills. Finally, give them a score out of 10 based on how well they fit a Software Engineer role, and a 1-sentence reason why."
+            },
+            {
+              "content": "={{ $json.text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        640,
+        16
+      ],
+      "id": "3da8f56e-9e9a-4bc6-8ca5-6d41672d2037",
+      "name": "Message a model1",
+      "alwaysOutputData": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "ABRxkn16AugIkeIj",
+          "name": "OpenAi account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -144,28 +149,6 @@
         [
           {
             "node": "Filter",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Extract from File": {
-      "main": [
-        [
-          {
-            "node": "Message a model",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Message a model": {
-      "main": [
-        [
-          {
-            "node": "Send a text message",
             "type": "main",
             "index": 0
           }
@@ -182,20 +165,41 @@
           }
         ]
       ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "2dfeb6fe-9e96-47a1-bcd5-09588ba32388",
+  "versionId": "b2e28405-fac3-48bc-ab1c-9bf310060cec",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "18e64434879a62d0f53f7a4152df95e0c6f3205bd6e3a9ebd171c3b4964e4afb"
   },
-  "nodeGroups": [],
-  "id": "PncBEUJh6YxXo9xW",
+  "id": "x9n4sssPERA2UZQb",
   "tags": []
 }
